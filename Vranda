@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Vranda ❤️</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#ffdde1;
+      --bg2:#fce9f0;
+      --accent:#ff4e50;
+      --card:#fff;
+      --muted:#5a5a5a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,Segoe UI,Roboto,Arial;
+      -webkit-font-smoothing:antialiased;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      color:#222;
+    }
+
+    /* layout card */
+    .wrap{
+      width:100%;
+      max-width:920px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:60vh;
+    }
+    .card{
+      width:100%;
+      background: rgba(255,255,255,0.95);
+      border-radius:20px;
+      padding:48px;
+      text-align:center;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.10);
+      position:relative;
+      z-index:2;
+      overflow:hidden;
+    }
+
+    .title{
+      font-size:44px;
+      margin:0 0 10px 0;
+      color:var(--accent);
+      letter-spacing:0.2px;
+    }
+    .subtitle{
+      margin:0 0 22px 0;
+      font-size:18px;
+      color:var(--muted);
+      line-height:1.5;
+      max-width:760px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    /* buttons */
+    .row{display:flex; gap:12px; justify-content:center; margin-top:18px; flex-wrap:wrap}
+    .btn{
+      text-decoration:none;
+      padding:10px 18px;
+      border-radius:999px;
+      font-weight:600;
+      background:var(--accent);
+      color:white;
+      box-shadow: 0 8px 26px rgba(255,78,80,0.15);
+    }
+    .btn.ghost{
+      background:transparent;
+      color:var(--accent);
+      border:2px solid rgba(255,78,80,0.12);
+      box-shadow:none;
+    }
+
+    .small{margin-top:16px; color:var(--muted); font-size:13px}
+
+    /* floating hearts (background decorative) */
+    .hearts{
+      pointer-events:none;
+      position:absolute;
+      inset:0;
+      z-index:1;
+    }
+    .heart{
+      position:absolute;
+      font-size:28px;
+      opacity:0.9;
+      transform-origin:center;
+      will-change:transform,opacity;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      animation:float linear infinite;
+    }
+    .heart.h1{left:6%; top:20%; animation-duration:7s}
+    .heart.h2{left:72%; top:12%; animation-duration:6s; animation-delay:0.3s}
+    .heart.h3{left:40%; top:78%; animation-duration:8s; animation-delay:0.6s}
+    .heart.h4{left:86%; top:64%; animation-duration:6.7s; animation-delay:0.2s}
+    .heart.h5{left:22%; top:48%; animation-duration:9s; animation-delay:0.1s}
+
+    @keyframes float{
+      0%{transform:translateY(0) scale(1); opacity:0.9}
+      50%{transform:translateY(-28px) scale(1.12); opacity:1}
+      100%{transform:translateY(0) scale(1); opacity:0.9}
+    }
+
+    /* small responsive tweaks */
+    @media (max-width:640px){
+      .card{padding:28px;border-radius:14px}
+      .title{font-size:30px}
+      .subtitle{font-size:15px}
+    }
+
+    /* small decorative pulse for heart emoji in title */
+    .pulse {
+      display:inline-block;
+      transform-origin:center;
+      animation:beat 1100ms ease-in-out infinite;
+    }
+    @keyframes beat {
+      0%{transform:scale(1)}
+      50%{transform:scale(1.12)}
+      100%{transform:scale(1)}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hearts" aria-hidden="true">
+      <div class="heart h1">❤</div>
+      <div class="heart h2">❤</div>
+      <div class="heart h3">❤</div>
+      <div class="heart h4">❤</div>
+      <div class="heart h5">❤</div>
+    </div>
+
+    <div class="card">
+      <h1 class="title">For Vranda <span class="pulse">❤️</span></h1>
+
+      <p class="subtitle">
+        Hey Vranda — you light up every moment with laughter and kindness. This little page is just for you,
+        to say thank you and remind you how special you are.
+      </p>
+
+      <div class="row">
+        <a class="btn" href="#memories" onclick="openSection('memories')">Memories</a>
+        <a class="btn ghost" href="#wish" onclick="openSection('wish')">Send a Wish</a>
+      </div>
+
+      <p class="small">Made with ❤️ • Open and share this link</p>
+    </div>
+  </div>
+
+  <script>
+    // tiny helper: smooth scroll to a virtual section (creates a modal-like message)
+    function openSection(id){
+      const message = {
+        memories: "Remember that funny road trip and the midnight sweets? Add your memories for Vranda in the GitHub repo or customize this page.",
+        wish: "Type a wish in the GitHub file or ask me and I'll add a simple contact form for messages."
+      }[id] || "Hello Vranda!";
+      alert(message);
+    }
+  </script>
+</body>
+</html>
